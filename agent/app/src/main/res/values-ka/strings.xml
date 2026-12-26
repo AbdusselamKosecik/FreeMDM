@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="scan">QR კოდის დასკანირება</string>
+    <string name="scan_hint">ან დაასკანირეთ შტრიხკოდის წამკითხველით</string>
+    <string name="intro">ამ მოწყობილობის დასაკავშირებლად დაასკანირეთ FreeMDM სერვერზე ნაჩვენები QR კოდი.</string>
+    <string name="bad_qr">ეს არ არის FreeMDM-ის QR კოდი</string>
+    <string name="enrolling">სერვერთან დაკავშირება…</string>
+    <string name="enroll_failed">დაკავშირება ვერ მოხერხდა: %1$s</string>
+    <string name="confirm_title">დაუკავშირდეს ამ სერვერს?</string>
+    <string name="confirm_text">%1$s\n\nეს სერვერი შეძლებს ამ მოწყობილობაზე აპების გაგზავნას.</string>
+    <string name="connected">დაკავშირებულია</string>
+    <string name="disconnected">სერვერის მოლოდინში…</string>
+    <string name="silent_on">ჩუმი ინსტალაცია: ჩართულია</string>
+    <string name="silent_off">ჩუმი ინსტალაცია: გამორთულია, ყოველ ინსტალაციას თქვენ ადასტურებთ</string>
+    <string name="no_jobs">დასაყენებელი აპები არ არის.</string>
+    <string name="check_now">ახლავე შემოწმება</string>
+    <string name="reconnect">სხვა სერვერთან დაკავშირება</string>
+    <string name="install">დაყენება</string>
+    <string name="st_pending">რიგშია</string>
+    <string name="st_downloading">იტვირთება: %1$d%%</string>
+    <string name="st_awaiting_user">თქვენი დადასტურების მოლოდინში</string>
+    <string name="st_installing">ყენდება…</string>
+    <string name="st_installed">დაყენებულია</string>
+    <string name="st_failed">ვერ შესრულდა: %1$s</string>
+    <string name="channel_status">კავშირი</string>
+    <string name="channel_install">დასაყენებელი აპები</string>
+    <string name="notif_running">დაკავშირებულია აპების სერვერთან</string>
+    <string name="notif_install">%1$s მზადაა დასაყენებლად</string>
+    <string name="notif_tap">შეეხეთ დასაყენებლად</string>
+    <string name="allow_sources">აპების დაყენების დაშვება</string>
+    <string name="allow_notifications">შეტყობინებების დაშვება</string>
+    <string name="allow_battery">ფონურ რეჟიმში მუშაობის დაშვება</string>
+    <string name="no_camera">კამერა მიუწვდომელია</string>
+    <string name="removed">ეს მოწყობილობა სერვერიდან წაიშალა. დაასკანირეთ ახალი QR კოდი.</string>
+    <string name="ok">დაკავშირება</string>
+    <string name="cancel">გაუქმება</string>
+    <string name="language">ენა</string>
+    <string name="language_auto">სისტემის ენა</string>
+</resources>

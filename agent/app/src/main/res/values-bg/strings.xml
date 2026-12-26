@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="scan">Сканиране на QR код</string>
+    <string name="scan_hint">Или сканирайте с баркод четеца</string>
+    <string name="intro">Сканирайте QR кода от FreeMDM сървъра, за да свържете това устройство.</string>
+    <string name="bad_qr">Това не е QR код на FreeMDM</string>
+    <string name="enrolling">Свързване със сървъра…</string>
+    <string name="enroll_failed">Неуспешно свързване: %1$s</string>
+    <string name="confirm_title">Свързване с този сървър?</string>
+    <string name="confirm_text">%1$s\n\nТози сървър ще може да изпраща приложения на това устройство.</string>
+    <string name="connected">Свързано</string>
+    <string name="disconnected">Изчаква сървъра…</string>
+    <string name="silent_on">Тиха инсталация: включена</string>
+    <string name="silent_off">Тиха инсталация: изключена, потвърждавате всяка инсталация</string>
+    <string name="no_jobs">Няма приложения за инсталиране.</string>
+    <string name="check_now">Провери сега</string>
+    <string name="reconnect">Свързване с друг сървър</string>
+    <string name="install">Инсталиране</string>
+    <string name="st_pending">На опашка</string>
+    <string name="st_downloading">Изтегляне: %1$d%%</string>
+    <string name="st_awaiting_user">Изчаква вашето потвърждение</string>
+    <string name="st_installing">Инсталира се…</string>
+    <string name="st_installed">Инсталирано</string>
+    <string name="st_failed">Неуспешно: %1$s</string>
+    <string name="channel_status">Връзка</string>
+    <string name="channel_install">Приложения за инсталиране</string>
+    <string name="notif_running">Свързано със сървъра за приложения</string>
+    <string name="notif_install">%1$s е готово за инсталиране</string>
+    <string name="notif_tap">Докоснете за инсталиране</string>
+    <string name="allow_sources">Разрешаване на инсталиране на приложения</string>
+    <string name="allow_notifications">Разрешаване на известия</string>
+    <string name="allow_battery">Разрешаване на работа във фонов режим</string>
+    <string name="no_camera">Камерата не е достъпна</string>
+    <string name="removed">Това устройство е премахнато от сървъра. Сканирайте нов QR код.</string>
+    <string name="ok">Свързване</string>
+    <string name="cancel">Отказ</string>
+    <string name="language">Език</string>
+    <string name="language_auto">Език на системата</string>
+</resources>

@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="scan">Սկանավորել QR կոդը</string>
+    <string name="scan_hint">Կամ սկանավորեք շտրիխ կոդերի ընթերցիչով</string>
+    <string name="intro">Այս սարքը միացնելու համար սկանավորեք FreeMDM սերվերում ցուցադրված QR կոդը։</string>
+    <string name="bad_qr">Սա FreeMDM-ի QR կոդ չէ</string>
+    <string name="enrolling">Միանում է սերվերին…</string>
+    <string name="enroll_failed">Չհաջողվեց միանալ՝ %1$s</string>
+    <string name="confirm_title">Միանա՞լ այս սերվերին</string>
+    <string name="confirm_text">%1$s\n\nԱյս սերվերը կկարողանա հավելվածներ ուղարկել այս սարքին։</string>
+    <string name="connected">Միացված է</string>
+    <string name="disconnected">Սպասում է սերվերին…</string>
+    <string name="silent_on">Լուռ տեղադրում՝ միացված</string>
+    <string name="silent_off">Լուռ տեղադրում՝ անջատված, դուք հաստատում եք յուրաքանչյուր տեղադրում</string>
+    <string name="no_jobs">Տեղադրելու հավելվածներ չկան։</string>
+    <string name="check_now">Ստուգել հիմա</string>
+    <string name="reconnect">Միանալ այլ սերվերի</string>
+    <string name="install">Տեղադրել</string>
+    <string name="st_pending">Հերթում է</string>
+    <string name="st_downloading">Ներբեռնվում է՝ %1$d%%</string>
+    <string name="st_awaiting_user">Սպասում է ձեր հաստատմանը</string>
+    <string name="st_installing">Տեղադրվում է…</string>
+    <string name="st_installed">Տեղադրված է</string>
+    <string name="st_failed">Ձախողվեց՝ %1$s</string>
+    <string name="channel_status">Կապ</string>
+    <string name="channel_install">Տեղադրման ենթակա հավելվածներ</string>
+    <string name="notif_running">Միացված է հավելվածների սերվերին</string>
+    <string name="notif_install">%1$s հավելվածը պատրաստ է տեղադրման</string>
+    <string name="notif_tap">Հպեք տեղադրելու համար</string>
+    <string name="allow_sources">Թույլատրել հավելվածների տեղադրումը</string>
+    <string name="allow_notifications">Թույլատրել ծանուցումները</string>
+    <string name="allow_battery">Թույլատրել աշխատել ֆոնային ռեժիմում</string>
+    <string name="no_camera">Տեսախցիկը հասանելի չէ</string>
+    <string name="removed">Այս սարքը հեռացվել է սերվերից։ Սկանավորեք նոր QR կոդ։</string>
+    <string name="ok">Միանալ</string>
+    <string name="cancel">Չեղարկել</string>
+    <string name="language">Լեզու</string>
+    <string name="language_auto">Համակարգի լեզուն</string>
+</resources>

@@ -26,6 +26,7 @@ import android.widget.TextView;
 import android.widget.Toast;
 
 import java.io.IOException;
+import java.util.Arrays;
 import java.util.List;
 
 /** The only screen: connect by QR code, then show the connection and the jobs. */
@@ -36,6 +37,9 @@ public final class MainActivity extends Activity {
     private boolean enrolling;
     private boolean visible;
     private final Runnable refresh = this::render;
+
+    @Override
+    protected void attachBaseContext(Context base) { super.attachBaseContext(Language.wrap(base)); }
 
     @Override
     protected void onCreate(Bundle state) {
@@ -153,9 +157,10 @@ public final class MainActivity extends Activity {
     private void renderConnect() {
         content.setGravity(Gravity.CENTER);
         text(getString(store.wasRemoved() ? R.string.removed : R.string.intro), 18, false)
-                .setGravity(Gravity.CENTER);
+                .setTextAlignment(View.TEXT_ALIGNMENT_CENTER);
         button(R.string.scan, v -> startActivityForResult(new Intent(this, ScanActivity.class), SCAN));
         content.addView(scannerField());
+        button(R.string.language, v -> chooseLanguage());
     }
 
     /** Barcode readers of handheld terminals type the code like a keyboard, often without Enter. */
@@ -216,6 +221,23 @@ public final class MainActivity extends Activity {
             if (AgentService.instance != null) AgentService.instance.checkNow();
         });
         button(R.string.reconnect, v -> startActivityForResult(new Intent(this, ScanActivity.class), SCAN));
+        button(R.string.language, v -> chooseLanguage());
+    }
+
+    private void chooseLanguage() {
+        String[] items = new String[Language.NAMES.length + 1];
+        items[0] = getString(R.string.language_auto);
+        System.arraycopy(Language.NAMES, 0, items, 1, Language.NAMES.length);
+        int current = Arrays.asList(Language.CODES).indexOf(store.language()) + 1;
+        new AlertDialog.Builder(this)
+                .setTitle(R.string.language)
+                .setSingleChoiceItems(items, current, (d, which) -> {
+                    d.dismiss();
+                    store.language(which == 0 ? null : Language.CODES[which - 1]);
+                    if (AgentService.instance != null) AgentService.instance.languageChanged();
+                    recreate();
+                })
+                .show();
     }
 
     private String describe(Job job) {
@@ -272,6 +294,8 @@ public final class MainActivity extends Activity {
         TextView t = new TextView(this);
         t.setText(s);
         t.setTextSize(size);
+        // Follows the language, also for Latin names in a right-to-left one.
+        t.setTextAlignment(View.TEXT_ALIGNMENT_VIEW_START);
         if (bold) t.setTypeface(Typeface.DEFAULT_BOLD);
         t.setPadding(0, dp(bold ? 12 : 2), 0, dp(2));
         content.addView(t);
@@ -281,6 +305,8 @@ public final class MainActivity extends Activity {
     private void button(int label, View.OnClickListener action) {
         Button b = new Button(this);
         b.setText(label);
+        // Android capitalises with its own language, which turns the Turkish i into I.
+        b.setAllCaps(false);
         b.setOnClickListener(action);
         content.addView(b, new LinearLayout.LayoutParams(-1, -2));
     }

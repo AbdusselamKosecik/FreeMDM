@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="scan">مسح رمز QR</string>
+    <string name="scan_hint">أو امسح باستخدام قارئ الباركود</string>
+    <string name="intro">امسح رمز QR المعروض على خادم FreeMDM لتوصيل هذا الجهاز.</string>
+    <string name="bad_qr">هذا ليس رمز QR خاصًا بـ FreeMDM</string>
+    <string name="enrolling">جارٍ الاتصال بالخادم…</string>
+    <string name="enroll_failed">تعذر الاتصال: %1$s</string>
+    <string name="confirm_title">هل تريد الاتصال بهذا الخادم؟</string>
+    <string name="confirm_text">%1$s\n\nسيتمكن هذا الخادم من إرسال التطبيقات إلى هذا الجهاز.</string>
+    <string name="connected">متصل</string>
+    <string name="disconnected">بانتظار الخادم…</string>
+    <string name="silent_on">التثبيت الصامت: مفعّل</string>
+    <string name="silent_off">التثبيت الصامت: غير مفعّل، عليك تأكيد كل تثبيت</string>
+    <string name="no_jobs">لا توجد تطبيقات بانتظار التثبيت.</string>
+    <string name="check_now">تحقق الآن</string>
+    <string name="reconnect">الاتصال بخادم آخر</string>
+    <string name="install">تثبيت</string>
+    <string name="st_pending">في قائمة الانتظار</string>
+    <string name="st_downloading">جارٍ التنزيل: %1$d%%</string>
+    <string name="st_awaiting_user">بانتظار تأكيدك</string>
+    <string name="st_installing">جارٍ التثبيت…</string>
+    <string name="st_installed">تم التثبيت</string>
+    <string name="st_failed">فشل: %1$s</string>
+    <string name="channel_status">الاتصال</string>
+    <string name="channel_install">تطبيقات بانتظار التثبيت</string>
+    <string name="notif_running">متصل بخادم التطبيقات</string>
+    <string name="notif_install">%1$s جاهز للتثبيت</string>
+    <string name="notif_tap">انقر للتثبيت</string>
+    <string name="allow_sources">السماح بتثبيت التطبيقات</string>
+    <string name="allow_notifications">السماح بالإشعارات</string>
+    <string name="allow_battery">السماح بالعمل في الخلفية</string>
+    <string name="no_camera">الكاميرا غير متاحة</string>
+    <string name="removed">أُزيل هذا الجهاز من الخادم. امسح رمز QR جديدًا.</string>
+    <string name="ok">اتصال</string>
+    <string name="cancel">إلغاء</string>
+    <string name="language">اللغة</string>
+    <string name="language_auto">لغة النظام</string>
+</resources>

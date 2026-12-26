@@ -2,6 +2,7 @@ package com.freemdm.agent;
 
 import android.Manifest;
 import android.app.Activity;
+import android.content.Context;
 import android.content.Intent;
 import android.content.pm.PackageManager;
 import android.hardware.Camera;
@@ -34,6 +35,9 @@ public final class ScanActivity extends Activity implements SurfaceHolder.Callba
     private Camera camera;
     private int cameraId;
     private volatile boolean busy;
+
+    @Override
+    protected void attachBaseContext(Context base) { super.attachBaseContext(Language.wrap(base)); }
 
     @Override
     protected void onCreate(Bundle state) {

@@ -1,6 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">FreeMDM</string>
     <string name="scan">QR kodu okut</string>
     <string name="scan_hint">Veya barkod okuyucuyla okutun</string>
     <string name="intro">Bu cihazı bağlamak için FreeMDM sunucusundaki QR kodu okutun.</string>
@@ -35,4 +34,6 @@
     <string name="removed">Bu cihaz sunucudan kaldırıldı. Yeni bir QR kod okutun.</string>
     <string name="ok">Bağlan</string>
     <string name="cancel">Vazgeç</string>
+    <string name="language">Dil</string>
+    <string name="language_auto">Sistem dili</string>
 </resources>

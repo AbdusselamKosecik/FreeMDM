@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="scan">QR-Code scannen</string>
+    <string name="scan_hint">Oder mit dem Barcodeleser scannen</string>
+    <string name="intro">Scannen Sie den auf dem FreeMDM-Server angezeigten QR-Code, um dieses Gerät zu verbinden.</string>
+    <string name="bad_qr">Das ist kein FreeMDM-QR-Code</string>
+    <string name="enrolling">Verbindung zum Server wird hergestellt…</string>
+    <string name="enroll_failed">Verbindung fehlgeschlagen: %1$s</string>
+    <string name="confirm_title">Mit diesem Server verbinden?</string>
+    <string name="confirm_text">%1$s\n\nDieser Server kann dann Apps an dieses Gerät senden.</string>
+    <string name="connected">Verbunden</string>
+    <string name="disconnected">Warten auf den Server…</string>
+    <string name="silent_on">Stille Installation: ein</string>
+    <string name="silent_off">Stille Installation: aus, Sie bestätigen jede Installation</string>
+    <string name="no_jobs">Keine Apps zu installieren.</string>
+    <string name="check_now">Jetzt prüfen</string>
+    <string name="reconnect">Mit anderem Server verbinden</string>
+    <string name="install">Installieren</string>
+    <string name="st_pending">In der Warteschlange</string>
+    <string name="st_downloading">Wird heruntergeladen: %1$d %%</string>
+    <string name="st_awaiting_user">Wartet auf Ihre Bestätigung</string>
+    <string name="st_installing">Wird installiert…</string>
+    <string name="st_installed">Installiert</string>
+    <string name="st_failed">Fehlgeschlagen: %1$s</string>
+    <string name="channel_status">Verbindung</string>
+    <string name="channel_install">Zu installierende Apps</string>
+    <string name="notif_running">Mit dem App-Server verbunden</string>
+    <string name="notif_install">%1$s ist bereit zur Installation</string>
+    <string name="notif_tap">Zum Installieren tippen</string>
+    <string name="allow_sources">Installieren von Apps erlauben</string>
+    <string name="allow_notifications">Benachrichtigungen erlauben</string>
+    <string name="allow_battery">Ausführung im Hintergrund erlauben</string>
+    <string name="no_camera">Die Kamera ist nicht verfügbar</string>
+    <string name="removed">Dieses Gerät wurde vom Server entfernt. Scannen Sie einen neuen QR-Code.</string>
+    <string name="ok">Verbinden</string>
+    <string name="cancel">Abbrechen</string>
+    <string name="language">Sprache</string>
+    <string name="language_auto">Systemsprache</string>
+</resources>

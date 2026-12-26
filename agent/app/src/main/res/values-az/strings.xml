@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="scan">QR kodu skan et</string>
+    <string name="scan_hint">Və ya barkod oxuyucu ilə skan edin</string>
+    <string name="intro">Bu cihazı qoşmaq üçün FreeMDM serverindəki QR kodu skan edin.</string>
+    <string name="bad_qr">Bu, FreeMDM QR kodu deyil</string>
+    <string name="enrolling">Serverə qoşulur…</string>
+    <string name="enroll_failed">Qoşulmaq alınmadı: %1$s</string>
+    <string name="confirm_title">Bu serverə qoşulsun?</string>
+    <string name="confirm_text">%1$s\n\nBu server cihaza tətbiq göndərə biləcək.</string>
+    <string name="connected">Qoşulub</string>
+    <string name="disconnected">Server gözlənilir…</string>
+    <string name="silent_on">Səssiz quraşdırma: aktiv</string>
+    <string name="silent_off">Səssiz quraşdırma: deaktiv, hər quraşdırmanı siz təsdiqləyirsiniz</string>
+    <string name="no_jobs">Quraşdırılacaq tətbiq yoxdur.</string>
+    <string name="check_now">İndi yoxla</string>
+    <string name="reconnect">Başqa serverə qoşul</string>
+    <string name="install">Quraşdır</string>
+    <string name="st_pending">Növbədə</string>
+    <string name="st_downloading">Endirilir: %1$d%%</string>
+    <string name="st_awaiting_user">Təsdiqiniz gözlənilir</string>
+    <string name="st_installing">Quraşdırılır…</string>
+    <string name="st_installed">Quraşdırıldı</string>
+    <string name="st_failed">Xəta: %1$s</string>
+    <string name="channel_status">Bağlantı</string>
+    <string name="channel_install">Quraşdırılacaq tətbiqlər</string>
+    <string name="notif_running">Tətbiq serverinə qoşulub</string>
+    <string name="notif_install">%1$s quraşdırılmağa hazırdır</string>
+    <string name="notif_tap">Quraşdırmaq üçün toxunun</string>
+    <string name="allow_sources">Tətbiq quraşdırmağa icazə ver</string>
+    <string name="allow_notifications">Bildirişlərə icazə ver</string>
+    <string name="allow_battery">Arxa planda işləməyə icazə ver</string>
+    <string name="no_camera">Kamera əlçatan deyil</string>
+    <string name="removed">Bu cihaz serverdən silinib. Yeni QR kod skan edin.</string>
+    <string name="ok">Qoşul</string>
+    <string name="cancel">Ləğv et</string>
+    <string name="language">Dil</string>
+    <string name="language_auto">Sistem dili</string>
+</resources>

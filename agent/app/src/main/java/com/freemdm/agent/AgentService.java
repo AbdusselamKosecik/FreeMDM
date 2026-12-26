@@ -13,6 +13,7 @@ import android.content.Intent;
 import android.content.IntentFilter;
 import android.content.pm.PackageInstaller;
 import android.content.pm.ServiceInfo;
+import android.content.res.Configuration;
 import android.net.ConnectivityManager;
 import android.net.wifi.WifiManager;
 import android.os.Build;
@@ -63,6 +64,8 @@ public final class AgentService extends Service {
     private final List<Job> jobs = new ArrayList<>();
     private final ExecutorService worker = Executors.newSingleThreadExecutor();
     private final Object sleeper = new Object();
+    /** Resources in the language chosen in the app. */
+    private volatile Context texts;
     private Thread poller;
     private Api api;
     private Store store;
@@ -92,6 +95,25 @@ public final class AgentService extends Service {
             // Android 12+ may refuse a start from the background; the next alarm tries again.
             Log.w(TAG, "cannot start the service now", e);
         }
+    }
+
+    @Override
+    protected void attachBaseContext(Context base) {
+        super.attachBaseContext(base);
+        texts = Language.wrap(base);
+    }
+
+    /** Main thread: shows the notification and the channel names in the new language. */
+    void languageChanged() {
+        texts = Language.wrap(getBaseContext());
+        createChannels();
+        notifications().notify(STATUS_ID, statusNotification());
+    }
+
+    @Override
+    public void onConfigurationChanged(Configuration c) {
+        super.onConfigurationChanged(c);
+        languageChanged();
     }
 
     @Override
@@ -439,8 +461,8 @@ public final class AgentService extends Service {
                         .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK),
                 PendingIntent.FLAG_UPDATE_CURRENT | immutable());
         notifications().notify(INSTALL_ID_BASE + (int) job.id, builder("install")
-                .setContentTitle(getString(R.string.notif_install, job.name))
-                .setContentText(getString(R.string.notif_tap))
+                .setContentTitle(texts.getString(R.string.notif_install, job.name))
+                .setContentText(texts.getString(R.string.notif_tap))
                 .setContentIntent(tap)
                 .setAutoCancel(true)
                 .build());
@@ -565,9 +587,9 @@ public final class AgentService extends Service {
     private void createChannels() {
         if (Build.VERSION.SDK_INT < 26) return;
         notifications().createNotificationChannel(new NotificationChannel(
-                "status", getString(R.string.channel_status), NotificationManager.IMPORTANCE_LOW));
+                "status", texts.getString(R.string.channel_status), NotificationManager.IMPORTANCE_LOW));
         notifications().createNotificationChannel(new NotificationChannel(
-                "install", getString(R.string.channel_install), NotificationManager.IMPORTANCE_HIGH));
+                "install", texts.getString(R.string.channel_install), NotificationManager.IMPORTANCE_HIGH));
     }
 
     @SuppressWarnings("deprecation")
@@ -581,8 +603,8 @@ public final class AgentService extends Service {
     private Notification statusNotification() {
         PendingIntent open = PendingIntent.getActivity(this, 0, new Intent(this, MainActivity.class), immutable());
         return builder("status")
-                .setContentTitle(getString(R.string.app_name))
-                .setContentText(getString(R.string.notif_running))
+                .setContentTitle(texts.getString(R.string.app_name))
+                .setContentText(texts.getString(R.string.notif_running))
                 .setContentIntent(open)
                 .setOngoing(true)
                 .build();

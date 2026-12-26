@@ -6,11 +6,29 @@ no cloud.
 
 *[Türkçe](#türkçe)*
 
+![The devices page of the panel](docs/images/devices.png)
+
 - **Server:** one Rust program with the web panel and SQLite built in. Runs as a Windows service,
   in Docker, or in a terminal.
-- **Agent:** an Android app of about 65 KB for Android 4.4 to 14. It connects by QR code (camera
+- **Agent:** an Android app of about 90 KB for Android 4.4 to 14. It connects by QR code (camera
   or the barcode reader of a handheld terminal) and updates itself through the same server.
-- **Panel:** APK versions, devices, and the progress of every send. English and Turkish.
+- **Panel:** APK versions, devices, and the progress of every send.
+- **11 languages** in the panel and in the app: Turkish, English, German, French, Italian,
+  Bulgarian, Azerbaijani, Armenian, Georgian, Arabic and Urdu.
+
+**Coming soon:** agents for Windows, Linux and macOS. Today FreeMDM manages Android devices only.
+
+## Screenshots
+
+| Connect devices with a QR code | Send a version to devices |
+|---|---|
+| ![QR code dialog](docs/images/qr.png) | ![Choosing devices for a version](docs/images/send.png) |
+| **Follow every send** | **Right-to-left languages** |
+| ![List of sends with their status](docs/images/sends.png) | ![The devices page in Arabic](docs/images/devices-arabic.png) |
+
+The agent in English, Turkish and Arabic:
+
+![The agent app in three languages](docs/images/agent.png)
 
 ## Quick start
 
@@ -26,7 +44,8 @@ Put `freemdm.exe` in its final place, then run as administrator:
 ```
 
 This creates and starts the service, stores data in `C:\ProgramData\FreeMDM`, and opens the port
-in Windows Firewall. The service runs under the restricted `LocalService` account. The first password is in `C:\ProgramData\FreeMDM\initial-password.txt`.
+in Windows Firewall. The service runs under the restricted `LocalService` account.
+The first password is in `C:\ProgramData\FreeMDM\initial-password.txt`.
 `freemdm.exe service uninstall` removes the service and keeps the data.
 
 ### Docker
@@ -73,6 +92,13 @@ There are two ways to make the agent device owner:
 - **Backup:** the data directory holds everything (`freemdm.db` and `apks/`).
 - Forgotten password: `freemdm set-password --data <data directory>`, as administrator.
 
+## Languages
+
+The panel starts in the language of the browser and the agent in the language of Android. Both have
+a menu to choose another one, which helps on terminals whose Android lacks your language.
+The translations have not been reviewed by native speakers yet; corrections are welcome. The texts
+are in `server/web/lang/` and `agent/app/src/main/res/values-*/`.
+
 ## Building
 
 ```sh
@@ -89,6 +115,11 @@ Raise the version with `-PagentVersionCode=2 -PagentVersionName=0.2.0`.
 
 Android cihazlara kendi sunucunuzdan uygulama dağıtın: APK'yı yükleyin, cihazı QR kodla bağlayın,
 **Cihaza gönder** deyin. Google Play ve Google hesabı gerekmez.
+
+Panel ve uygulama 11 dilde: Türkçe, İngilizce, Almanca, Fransızca, İtalyanca, Bulgarca, Azerbaycanca,
+Ermenice, Gürcüce, Arapça ve Urduca. Dil otomatik seçilir, menüden değiştirilebilir.
+
+**Yakında:** Windows, Linux ve macOS agent'ları. Şu an yalnızca Android cihazlar destekleniyor.
 
 **Windows servisi** (yönetici olarak):
 
@@ -116,6 +147,10 @@ adb shell dpm set-device-owner com.freemdm.agent/.AdminReceiver
 ```
 
 Bu yetki yoksa APK iner ve kurulumu kullanıcı onaylar.
+
+## For AI assistants
+
+[llm.md](llm.md) describes the architecture, the rules to keep and how to add a language.
 
 ## License
 

@@ -11,12 +11,13 @@ import java.util.UUID;
 
 /** Settings kept on the device: the server address and this device's token. */
 final class Store {
+    static final String PREFS = "freemdm";
     private final SharedPreferences prefs;
     private final Context context;
 
     Store(Context c) {
         context = c.getApplicationContext();
-        prefs = context.getSharedPreferences("freemdm", Context.MODE_PRIVATE);
+        prefs = context.getSharedPreferences(PREFS, Context.MODE_PRIVATE);
     }
 
     String server() { return prefs.getString("server", null); }
@@ -36,6 +37,11 @@ final class Store {
     }
 
     boolean wasRemoved() { return prefs.getBoolean("removed", false); }
+
+    /** Code of the language chosen in the app, or null to follow Android. */
+    String language() { return prefs.getString("language", null); }
+
+    void language(String code) { prefs.edit().putString("language", code).commit(); }
 
     /** Enrollment address received from the setup wizard, used once there is a network. */
     String pending() { return prefs.getString("pending", null); }

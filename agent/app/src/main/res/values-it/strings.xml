@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="scan">Scansiona codice QR</string>
+    <string name="scan_hint">Oppure scansiona con il lettore di codici a barre</string>
+    <string name="intro">Scansiona il codice QR mostrato sul server FreeMDM per collegare questo dispositivo.</string>
+    <string name="bad_qr">Questo non è un codice QR di FreeMDM</string>
+    <string name="enrolling">Connessione al server…</string>
+    <string name="enroll_failed">Connessione non riuscita: %1$s</string>
+    <string name="confirm_title">Collegarsi a questo server?</string>
+    <string name="confirm_text">%1$s\n\nQuesto server potrà inviare app a questo dispositivo.</string>
+    <string name="connected">Connesso</string>
+    <string name="disconnected">In attesa del server…</string>
+    <string name="silent_on">Installazione silenziosa: attiva</string>
+    <string name="silent_off">Installazione silenziosa: non attiva, confermi ogni installazione</string>
+    <string name="no_jobs">Nessuna app da installare.</string>
+    <string name="check_now">Controlla ora</string>
+    <string name="reconnect">Collega a un altro server</string>
+    <string name="install">Installa</string>
+    <string name="st_pending">In coda</string>
+    <string name="st_downloading">Download: %1$d%%</string>
+    <string name="st_awaiting_user">In attesa della tua conferma</string>
+    <string name="st_installing">Installazione…</string>
+    <string name="st_installed">Installata</string>
+    <string name="st_failed">Non riuscita: %1$s</string>
+    <string name="channel_status">Connessione</string>
+    <string name="channel_install">App da installare</string>
+    <string name="notif_running">Connesso al server delle app</string>
+    <string name="notif_install">%1$s è pronta per l’installazione</string>
+    <string name="notif_tap">Tocca per installare</string>
+    <string name="allow_sources">Consenti l’installazione di app</string>
+    <string name="allow_notifications">Consenti le notifiche</string>
+    <string name="allow_battery">Consenti l’esecuzione in background</string>
+    <string name="no_camera">La fotocamera non è disponibile</string>
+    <string name="removed">Questo dispositivo è stato rimosso dal server. Scansiona un nuovo codice QR.</string>
+    <string name="ok">Collega</string>
+    <string name="cancel">Annulla</string>
+    <string name="language">Lingua</string>
+    <string name="language_auto">Lingua di sistema</string>
+</resources>

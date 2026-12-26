@@ -313,3 +313,42 @@ async fn server_address_is_validated() {
     let (_, v) = s.admin("GET", "/settings", json!(null)).await;
     assert_eq!(v["effectiveUrl"], "https://mdm.example.com");
 }
+
+/// The `{placeholders}` of a text, sorted.
+fn placeholders(text: &str) -> Vec<&str> {
+    let mut found: Vec<_> =
+        text.split('{').skip(1).map(|rest| rest.split('}').next().unwrap()).collect();
+    found.sort();
+    found
+}
+
+#[tokio::test]
+async fn every_language_is_complete() {
+    let s = Server::new().await;
+    let parse = |t: &str| serde_json::from_str::<serde_json::Map<String, Value>>(t).unwrap();
+    let english = parse(web::LANGUAGES.iter().find(|(c, _)| *c == "en").unwrap().1);
+    let menu = include_str!("../web/app.js");
+    for (code, texts) in web::LANGUAGES {
+        assert!(menu.contains(&format!(" {code}: \"")), "{code} is missing in the menu");
+        let req = Request::get(format!("/lang/{code}.json")).body(Body::empty()).unwrap();
+        assert_eq!(s.raw(req).await, (StatusCode::OK, texts.as_bytes().to_vec()));
+
+        let texts = parse(texts);
+        assert!(texts.keys().eq(english.keys()), "{code} has missing or extra texts");
+        for (key, text) in &texts {
+            let expected = match &english[key] {
+                Value::String(t) => placeholders(t),
+                forms => placeholders(forms["other"].as_str().unwrap()),
+            };
+            match text {
+                Value::String(t) => assert_eq!(placeholders(t), expected, "{code} {key}"),
+                // Forms such as "one" may leave the number out.
+                forms => assert_eq!(
+                    placeholders(forms["other"].as_str().unwrap()), expected, "{code} {key}"
+                ),
+            }
+        }
+    }
+    let req = Request::get("/lang/xx.json").body(Body::empty()).unwrap();
+    assert_eq!(s.raw(req).await.0, StatusCode::NOT_FOUND);
+}

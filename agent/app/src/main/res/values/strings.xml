@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">FreeMDM</string>
+    <string name="app_name" translatable="false">FreeMDM</string>
     <string name="scan">Scan QR code</string>
     <string name="scan_hint">Or scan with the barcode reader</string>
     <string name="intro">Scan the QR code shown on the FreeMDM server to connect this device.</string>
@@ -35,4 +35,6 @@
     <string name="removed">This device was removed from the server. Scan a new QR code.</string>
     <string name="ok">Connect</string>
     <string name="cancel">Cancel</string>
+    <string name="language">Language</string>
+    <string name="language_auto">System language</string>
 </resources>

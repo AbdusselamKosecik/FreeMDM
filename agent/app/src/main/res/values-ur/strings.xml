@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="scan">QR کوڈ اسکین کریں</string>
+    <string name="scan_hint">یا بارکوڈ ریڈر سے اسکین کریں</string>
+    <string name="intro">اس آلے کو جوڑنے کے لیے FreeMDM سرور پر دکھایا گیا QR کوڈ اسکین کریں۔</string>
+    <string name="bad_qr">یہ FreeMDM کا QR کوڈ نہیں ہے</string>
+    <string name="enrolling">سرور سے جڑ رہا ہے…</string>
+    <string name="enroll_failed">جڑ نہیں سکا: %1$s</string>
+    <string name="confirm_title">اس سرور سے جڑیں؟</string>
+    <string name="confirm_text">%1$s\n\nیہ سرور اس آلے پر ایپس بھیج سکے گا۔</string>
+    <string name="connected">جڑا ہوا ہے</string>
+    <string name="disconnected">سرور کا انتظار ہے…</string>
+    <string name="silent_on">خاموش انسٹالیشن: آن</string>
+    <string name="silent_off">خاموش انسٹالیشن: آف، ہر انسٹالیشن کی تصدیق آپ کرتے ہیں</string>
+    <string name="no_jobs">انسٹال کرنے کے لیے کوئی ایپ نہیں ہے۔</string>
+    <string name="check_now">ابھی چیک کریں</string>
+    <string name="reconnect">دوسرے سرور سے جڑیں</string>
+    <string name="install">انسٹال کریں</string>
+    <string name="st_pending">قطار میں</string>
+    <string name="st_downloading">ڈاؤن لوڈ ہو رہا ہے: %1$d%%</string>
+    <string name="st_awaiting_user">آپ کی تصدیق کا انتظار ہے</string>
+    <string name="st_installing">انسٹال ہو رہا ہے…</string>
+    <string name="st_installed">انسٹال ہو گیا</string>
+    <string name="st_failed">ناکام: %1$s</string>
+    <string name="channel_status">کنکشن</string>
+    <string name="channel_install">انسٹال ہونے والی ایپس</string>
+    <string name="notif_running">ایپ سرور سے جڑا ہوا ہے</string>
+    <string name="notif_install">%1$s انسٹال کے لیے تیار ہے</string>
+    <string name="notif_tap">انسٹال کرنے کے لیے ٹیپ کریں</string>
+    <string name="allow_sources">ایپس انسٹال کرنے کی اجازت دیں</string>
+    <string name="allow_notifications">اطلاعات کی اجازت دیں</string>
+    <string name="allow_battery">پس منظر میں چلنے کی اجازت دیں</string>
+    <string name="no_camera">کیمرہ دستیاب نہیں ہے</string>
+    <string name="removed">یہ آلہ سرور سے ہٹا دیا گیا ہے۔ نیا QR کوڈ اسکین کریں۔</string>
+    <string name="ok">جڑیں</string>
+    <string name="cancel">منسوخ کریں</string>
+    <string name="language">زبان</string>
+    <string name="language_auto">سسٹم کی زبان</string>
+</resources>

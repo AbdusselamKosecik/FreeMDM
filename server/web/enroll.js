@@ -7,11 +7,18 @@
   } else {
     open.parentNode.style.display = "none";
   }
-  if (/^tr/i.test(navigator.language || "")) {
-    document.documentElement.lang = "tr";
-    document.getElementById("intro").textContent = "Bu Android cihazı uygulama sunucusuna bağlayın.";
-    document.getElementById("download").textContent = "Uygulamayı indir ve kur";
-    open.textContent = "Bu cihazı bağla";
-    document.getElementById("hint").textContent = "Veya cihazda FreeMDM'i açıp aynı QR kodu tekrar okutun.";
-  }
+  // English is in the page itself; other languages come from the files of the admin panel.
+  var lang = (navigator.language || "en").slice(0, 2).toLowerCase();
+  if (lang === "en") return;
+  var request = new XMLHttpRequest();
+  request.open("GET", "/lang/" + lang + ".json");
+  request.onload = function () {
+    if (request.status !== 200) return;
+    var texts = JSON.parse(request.responseText);
+    var ids = ["intro", "download", "open", "hint"];
+    for (var i = 0; i < ids.length; i++) document.getElementById(ids[i]).textContent = texts["enroll_" + ids[i]];
+    document.documentElement.lang = lang;
+    document.documentElement.dir = lang === "ar" || lang === "ur" ? "rtl" : "ltr";
+  };
+  request.send();
 })();

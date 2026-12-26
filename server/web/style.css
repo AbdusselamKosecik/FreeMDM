@@ -5,7 +5,7 @@
 body{margin:0;background:var(--bg);color:var(--text);font:15px/1.5 system-ui,"Segoe UI",sans-serif}
 header{display:flex;flex-wrap:wrap;align-items:center;gap:4px 16px;padding:8px 24px;background:var(--card);border-bottom:1px solid var(--line)}
 .brand{display:flex;align-items:center;gap:8px;font-weight:700;color:inherit;text-decoration:none}
-nav{display:flex;flex-wrap:wrap;gap:4px;margin-right:auto}
+nav{display:flex;flex-wrap:wrap;gap:4px;margin-inline-end:auto}
 nav a{padding:6px 12px;border-radius:6px;color:var(--muted);text-decoration:none}
 nav a[aria-current]{color:var(--accent);font-weight:600;background:var(--bg)}
 main{max-width:1100px;margin:0 auto;padding:24px}
@@ -15,14 +15,14 @@ h1{font-size:22px;margin:0}
 h2{font-size:17px;margin:24px 0 8px}
 .bar h2,dialog h2,form h2{margin-top:0}
 .bar{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-bottom:16px}
-.bar h1,.bar h2{margin-right:auto}
+.bar h1,.bar h2{margin-inline-end:auto}
 .card{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:16px;margin-bottom:16px}
 .scroll{overflow-x:auto}
 table{width:100%;border-collapse:collapse}
-th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:middle}
+th,td{text-align:start;padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:middle}
 tr:last-child td{border-bottom:0}
 th{font-size:13px;color:var(--muted);font-weight:600;white-space:nowrap}
-td.act{text-align:right;white-space:nowrap}
+td.act{text-align:end;white-space:nowrap}
 .muted{color:var(--muted)}
 small{color:var(--muted);display:block}
 button,.button{display:inline-block;font:inherit;font-weight:600;padding:7px 14px;border-radius:6px;border:1px solid var(--accent);background:var(--accent);color:var(--on-accent);cursor:pointer;text-decoration:none}
@@ -34,6 +34,12 @@ button.link{background:none;border:0;color:var(--accent);padding:6px;font-weight
 input,select{font:inherit;padding:8px 10px;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:inherit;max-width:100%}
 input[type=checkbox]{width:18px;height:18px;accent-color:var(--accent);vertical-align:middle}
 form label{display:block;margin-bottom:14px;font-weight:600}
+select.lang{padding:5px 8px}
+/* Versions, addresses and package names stay readable inside right-to-left pages. */
+[dir=rtl] :is(td,small,p,.muted,.status){unicode-bidi:plaintext;text-align:right}
+[dir=rtl] td.act{text-align:left}
+[dir=rtl] :is(code,input[inputmode=url],input[type=password]){direction:ltr;unicode-bidi:isolate}
+[dir=rtl] code{display:block;text-align:left}
 form label input:not([type=checkbox]),form label select{display:block;width:100%;margin-top:4px;font-weight:400}
 .ok{color:var(--ok)}.warn{color:var(--warn)}.bad{color:var(--bad)}
 .status{font-weight:600;white-space:nowrap}
