@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">FreeMDM</string>
+    <string name="scan">QR kodu okut</string>
+    <string name="scan_hint">Veya barkod okuyucuyla okutun</string>
+    <string name="intro">Bu cihazı bağlamak için FreeMDM sunucusundaki QR kodu okutun.</string>
+    <string name="bad_qr">Bu bir FreeMDM QR kodu değil</string>
+    <string name="enrolling">Sunucuya bağlanıyor…</string>
+    <string name="enroll_failed">Bağlanılamadı: %1$s</string>
+    <string name="confirm_title">Bu sunucuya bağlanılsın mı?</string>
+    <string name="confirm_text">%1$s\n\nBu sunucu cihaza uygulama gönderebilecek.</string>
+    <string name="connected">Bağlı</string>
+    <string name="disconnected">Sunucu bekleniyor…</string>
+    <string name="silent_on">Sessiz kurulum: açık</string>
+    <string name="silent_off">Sessiz kurulum: kapalı, kurulumları siz onaylarsınız</string>
+    <string name="no_jobs">Kurulacak uygulama yok.</string>
+    <string name="check_now">Şimdi kontrol et</string>
+    <string name="reconnect">Başka sunucuya bağlan</string>
+    <string name="install">Yükle</string>
+    <string name="st_pending">Sırada</string>
+    <string name="st_downloading">İndiriliyor %%%1$d</string>
+    <string name="st_awaiting_user">Onayınız bekleniyor</string>
+    <string name="st_installing">Kuruluyor…</string>
+    <string name="st_installed">Kuruldu</string>
+    <string name="st_failed">Hata: %1$s</string>
+    <string name="channel_status">Bağlantı</string>
+    <string name="channel_install">Kurulacak uygulamalar</string>
+    <string name="notif_running">Uygulama sunucusuna bağlı</string>
+    <string name="notif_install">%1$s kurulmaya hazır</string>
+    <string name="notif_tap">Yüklemek için dokunun</string>
+    <string name="allow_sources">Uygulama yüklemeye izin ver</string>
+    <string name="allow_notifications">Bildirimlere izin ver</string>
+    <string name="allow_battery">Arka planda çalışmaya izin ver</string>
+    <string name="no_camera">Kamera kullanılamıyor</string>
+    <string name="removed">Bu cihaz sunucudan kaldırıldı. Yeni bir QR kod okutun.</string>
+    <string name="ok">Bağlan</string>
+    <string name="cancel">Vazgeç</string>
+</resources>

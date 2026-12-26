@@ -1,0 +1,16 @@
+services:
+  freemdm:
+    build: .
+    image: freemdm
+    restart: unless-stopped
+    ports:
+      - "8080:8080"
+    environment:
+      # Address the devices use. Inside Docker it cannot be detected reliably.
+      FREEMDM_PUBLIC_URL: ${FREEMDM_PUBLIC_URL:-}
+      # First password. Without it, read /data/initial-password.txt in the container.
+      FREEMDM_ADMIN_PASSWORD: ${FREEMDM_ADMIN_PASSWORD:-}
+    volumes:
+      - freemdm-data:/data
+volumes:
+  freemdm-data:

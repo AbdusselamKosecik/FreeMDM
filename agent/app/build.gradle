@@ -1,0 +1,48 @@
+plugins { id "com.android.application" }
+
+// Release signing reads the file named by FREEMDM_KEYSTORE_PROPERTIES, or
+// agent/keystore.properties. Without it the release APK is signed with the debug key.
+def keyFile = file(System.getenv("FREEMDM_KEYSTORE_PROPERTIES") ?: "$rootDir/keystore.properties")
+def keys = new Properties()
+if (keyFile.exists()) keyFile.withInputStream { keys.load(it) }
+
+android {
+    namespace "com.freemdm.agent"
+    compileSdk 35
+    defaultConfig {
+        applicationId "com.freemdm.agent"
+        minSdk 19
+        targetSdk 34
+        versionCode((project.findProperty("agentVersionCode") ?: "1") as int)
+        versionName((project.findProperty("agentVersionName") ?: "0.1.0") as String)
+    }
+    signingConfigs {
+        if (keyFile.exists()) release {
+            storeFile file(keys.storeFile)
+            storePassword keys.storePassword
+            keyAlias keys.keyAlias
+            keyPassword keys.keyPassword
+            enableV1Signing true // Android 4.4 - 6 only know this scheme
+            enableV2Signing true
+        }
+    }
+    buildTypes {
+        release {
+            minifyEnabled true
+            shrinkResources true
+            proguardFiles getDefaultProguardFile("proguard-android-optimize.txt")
+            signingConfig keyFile.exists() ? signingConfigs.release : signingConfigs.debug
+        }
+    }
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_1_8
+        targetCompatibility JavaVersion.VERSION_1_8
+    }
+    lint { abortOnError true }
+}
+
+dependencies {
+    // 3.3.3 is the last ZXing release that runs on Android versions before 7.
+    //noinspection GradleDependency
+    implementation "com.google.zxing:core:3.3.3"
+}

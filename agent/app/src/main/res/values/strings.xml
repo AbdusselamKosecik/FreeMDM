@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">FreeMDM</string>
+    <string name="scan">Scan QR code</string>
+    <string name="scan_hint">Or scan with the barcode reader</string>
+    <string name="intro">Scan the QR code shown on the FreeMDM server to connect this device.</string>
+    <string name="bad_qr">This is not a FreeMDM QR code</string>
+    <string name="enrolling">Connecting to the server…</string>
+    <string name="enroll_failed">Could not connect: %1$s</string>
+    <string name="confirm_title">Connect to this server?</string>
+    <string name="confirm_text">%1$s\n\nThis server will be able to send apps to this device.</string>
+    <string name="connected">Connected</string>
+    <string name="disconnected">Waiting for the server…</string>
+    <string name="silent_on">Silent install: on</string>
+    <string name="silent_off">Silent install: off, you confirm each install</string>
+    <string name="no_jobs">No apps waiting to be installed.</string>
+    <string name="check_now">Check now</string>
+    <string name="reconnect">Connect to another server</string>
+    <string name="install">Install</string>
+    <string name="st_pending">Queued</string>
+    <string name="st_downloading">Downloading %1$d%%</string>
+    <string name="st_awaiting_user">Waiting for your confirmation</string>
+    <string name="st_installing">Installing…</string>
+    <string name="st_installed">Installed</string>
+    <string name="st_failed">Failed: %1$s</string>
+    <string name="channel_status">Connection</string>
+    <string name="channel_install">Apps to install</string>
+    <string name="notif_running">Connected to the app server</string>
+    <string name="notif_install">%1$s is ready to install</string>
+    <string name="notif_tap">Tap to install</string>
+    <string name="allow_sources">Allow installing apps</string>
+    <string name="allow_notifications">Allow notifications</string>
+    <string name="allow_battery">Allow running in the background</string>
+    <string name="no_camera">The camera is not available</string>
+    <string name="removed">This device was removed from the server. Scan a new QR code.</string>
+    <string name="ok">Connect</string>
+    <string name="cancel">Cancel</string>
+</resources>
