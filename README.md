@@ -26,7 +26,7 @@ Put `freemdm.exe` in its final place, then run as administrator:
 ```
 
 This creates and starts the service, stores data in `C:\ProgramData\FreeMDM`, and opens the port
-in Windows Firewall. The first password is in `C:\ProgramData\FreeMDM\initial-password.txt`.
+in Windows Firewall. The service runs under the restricted `LocalService` account. The first password is in `C:\ProgramData\FreeMDM\initial-password.txt`.
 `freemdm.exe service uninstall` removes the service and keeps the data.
 
 ### Docker

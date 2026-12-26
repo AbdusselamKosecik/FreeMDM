@@ -82,7 +82,8 @@ pub fn install(config: &Config) -> anyhow::Result<()> {
     )
     .context("cannot open the service manager; run as administrator")?;
     let data = std::path::absolute(&config.data)?;
-    // The data directory holds the database and the first password: administrators only.
+    // The data directory holds the database and the first password: administrators and the
+    // service only.
     // The permissions of a directory that already existed are left alone.
     if !data.exists() {
         std::fs::create_dir_all(&data)?;
@@ -93,6 +94,7 @@ pub fn install(config: &Config) -> anyhow::Result<()> {
             "*S-1-5-18:(OI)(CI)F",
         ]))?;
     }
+    run_tool(Command::new("icacls").arg(&data).args(["/grant", "*S-1-5-19:(OI)(CI)M"]))?;
     let mut args: Vec<OsString> = vec!["service".into(), "run".into()];
     args.extend(["--port".into(), config.port.to_string().into()]);
     args.extend(["--data".into(), data.clone().into_os_string()]);
@@ -111,7 +113,8 @@ pub fn install(config: &Config) -> anyhow::Result<()> {
                 executable_path: exe.clone(),
                 launch_arguments: args,
                 dependencies: vec![],
-                account_name: None,
+                // Few rights: the service accepts files from the network.
+                account_name: Some("NT AUTHORITY\\LocalService".into()),
                 account_password: None,
             },
             ServiceAccess::CHANGE_CONFIG | ServiceAccess::START,
