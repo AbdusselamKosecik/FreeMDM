@@ -13,8 +13,8 @@ android {
         applicationId "com.freemdm.agent"
         minSdk 19
         targetSdk 34
-        versionCode((project.findProperty("agentVersionCode") ?: "1") as int)
-        versionName((project.findProperty("agentVersionName") ?: "0.1.0") as String)
+        versionCode((project.findProperty("agentVersionCode") ?: "2") as int)
+        versionName((project.findProperty("agentVersionName") ?: "0.1.1") as String)
     }
     signingConfigs {
         if (keyFile.exists()) release {

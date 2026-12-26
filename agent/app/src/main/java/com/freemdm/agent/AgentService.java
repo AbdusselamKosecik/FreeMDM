@@ -318,16 +318,18 @@ public final class AgentService extends Service {
         return false;
     }
 
-    private File apkDir() {
+    static File apkDir(Context c) {
         // Prefer the shared storage, because /data is tiny on many terminals. Needs no permission.
-        File dir = getExternalFilesDir("apks");
+        File dir = c.getExternalFilesDir("apks");
         if (dir != null) return dir;
-        dir = new File(getFilesDir(), "apks");
+        dir = new File(c.getFilesDir(), "apks");
         dir.mkdirs();
         // The installer of Android 4.4 is another app and has to get at the file.
         dir.setExecutable(true, false);
         return dir;
     }
+
+    private File apkDir() { return apkDir(this); }
 
     private File download(Job job) throws IOException, JobFailed {
         File done = new File(apkDir(), job.sha256 + ".apk");
@@ -390,8 +392,8 @@ public final class AgentService extends Service {
     }
 
     private void install(Job job, File apk) throws IOException, JobFailed {
-        if (!Installer.hasSessions()) {
-            askUser(job, Installer.legacyIntent(apk), true);
+        if (!Installer.useSession(this)) {
+            askUser(job, Installer.screen(this, apk), true);
             return;
         }
         set(job, Job.State.INSTALLING);
@@ -418,6 +420,9 @@ public final class AgentService extends Service {
             } else if (status == PackageInstaller.STATUS_FAILURE_ABORTED && !Api.silent(this)) {
                 // The user said no. Keep the job and leave it to them to start it again.
                 askUser(j, null, false);
+            } else if (message != null && message.contains("Session relinquished") && !Api.silent(this)
+                    && new File(apkDir(), j.sha256 + ".apk").exists()) {
+                askUser(j, Installer.screen(this, new File(apkDir(), j.sha256 + ".apk")), true);
             } else {
                 fail(j, message == null || message.isEmpty() ? "installation failed (" + status + ")" : message);
             }

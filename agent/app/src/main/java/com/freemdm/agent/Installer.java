@@ -21,10 +21,22 @@ final class Installer {
     /** Android 4.4 has no PackageInstaller; its installer screen reads the file itself. */
     static boolean hasSessions() { return Build.VERSION.SDK_INT >= 21; }
 
-    static Intent legacyIntent(File apk) {
+    /**
+     * Whether to install through our own session. Without device owner, Android 7 - 11 ask the user
+     * either way, and a session there can fail with "Session relinquished" when its confirmation
+     * is answered twice (seen on a Point Mobile PM67). The normal installer screen does not.
+     */
+    static boolean useSession(Context c) {
+        int sdk = Build.VERSION.SDK_INT;
+        return hasSessions() && (sdk < 24 || sdk >= 31 || Api.silent(c));
+    }
+
+    /** Opens Android's normal installer screen. It reports nothing back. */
+    static Intent screen(Context c, File apk) {
+        Uri uri = Build.VERSION.SDK_INT >= 24 ? ApkProvider.uri(c, apk) : Uri.fromFile(apk);
         return new Intent(Intent.ACTION_VIEW)
-                .setDataAndType(Uri.fromFile(apk), "application/vnd.android.package-archive")
-                .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
+                .setDataAndType(uri, ApkProvider.TYPE)
+                .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_GRANT_READ_URI_PERMISSION);
     }
 
     /** Starts an install. The outcome, or a request for confirmation, arrives in InstallReceiver. */
